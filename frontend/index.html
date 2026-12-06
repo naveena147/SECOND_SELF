@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECOND SELF</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+  <!-- BACKGROUND UNIVERSE -->
+  <canvas id="space"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <!-- SCREEN 1: PORTAL -->
+  <section id="home" class="screen active">
+
+    <p class="tagline">
+      YOUR MIND HAS ANOTHER DIMENSION
+    </p>
+
+    <h1>SECOND SELF</h1>
+
+    <button id="enterBtn" class="glow-btn">
+      ENTER YOUR UNIVERSE
+    </button>
+
+  </section>
+
+  <!-- TRAVEL MESSAGE -->
+  <div id="travelText">
+    BEYOND THE VEIL
+  </div>
+
+  <!-- SCREEN 2: KNOWLEDGE UNIVERSE -->
+  <section id="world" class="screen">
+
+    <header>
+      <h2>YOUR UNIVERSE</h2>
+      <p>Drag to rotate · Scroll to zoom · Click a node</p>
+    </header>
+
+    <button id="returnBtn" class="glow-btn small">
+      ← RETURN
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav id="dock">
+
+      <button data-panel="memories">
+        ◈ Your Memories
+      </button>
+
+
+      <button data-panel="mind">
+        ◉ Ask Your Mind
+      </button>
+
+      <button data-panel="search">
+        ⌕ Search
+      </button>
+
+      <button data-panel="gallery">
+        ✧ Cosmic Memory Museum
+      </button>
+
+      <button data-panel="knowledge-gallery">
+        ✦ Knowledge Gallery
+      </button>
+      
+
+
+    </nav>
+
+    <!-- MAIN PANEL -->
+    <aside id="panel">
+
+      <button id="closePanel" aria-label="Close">
+        ×
+      </button>
+
+      <h3 id="panelTitle"></h3>
+
+      <p id="panelText"></p>
+
+      <!-- ================================= -->
+      <!-- COSMIC MEMORY MUSEUM              -->
+      <!-- ================================= -->
+
+      <div id="galleryBox" hidden>
+
+        <div class="gallery-heading">
+
+          <span class="gallery-eyebrow">
+            YOUR PERSONAL KNOWLEDGE SPACE
+          </span>
+
+          <h2>THE MEMORY MUSEUM</h2>
+
+          <p>
+            Every memory is a star. Every connection tells a story.
+          </p>
+
+        </div>
+
+        <!-- MUSEUM STATISTICS -->
+        <div class="gallery-stats">
+
+          <div class="gallery-stat">
+            <strong id="galleryCount">0</strong>
+            <span>MEMORIES</span>
+          </div>
+
+          <div class="gallery-stat">
+            <strong>∞</strong>
+            <span>CONNECTIONS TO DISCOVER</span>
+          </div>
+
+        </div>
+
+        <!-- CONSTELLATION BANNER -->
+        <div class="constellation-banner">
+
+          <span class="constellation-label">
+            YOUR THOUGHTS ARE CONNECTED
+          </span>
+
+          <svg viewBox="0 0 600 130" preserveAspectRatio="xMidYMid meet">
+
+            <g class="constellation-lines">
+              <path d="M45 75 L150 35 L255 85 L360 25 L470 65 L550 30" />
+              <path d="M150 35 L190 110 L255 85 L360 25 L390 110 L470 65" />
+              <path d="M255 85 L330 115 L390 110 L470 65" />
+            </g>
+
+            <g class="constellation-stars">
+              <circle cx="45" cy="75" r="4"/>
+              <circle cx="150" cy="35" r="6"/>
+              <circle cx="190" cy="110" r="3"/>
+              <circle cx="255" cy="85" r="5"/>
+              <circle cx="330" cy="115" r="3"/>
+              <circle cx="360" cy="25" r="6"/>
+              <circle cx="390" cy="110" r="4"/>
+              <circle cx="470" cy="65" r="6"/>
+              <circle cx="550" cy="30" r="4"/>
+            </g>
+
+          </svg>
+
+        </div>
+
+        <!-- MUSEUM COLLECTION -->
+        <div class="gallery-section-title">
+
+          <span>✧ YOUR COLLECTION</span>
+
+          <button id="refreshGallery" type="button">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+
+        <p id="galleryStatus" class="gallery-status">
+          Discovering your memories...
+        </p>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- KNOWLEDGE GALLERY                 -->
+      <!-- ================================= -->
+
+      <div id="knowledgeGalleryBox" hidden>
+
+        <div class="knowledge-heading">
+
+          <span class="gallery-eyebrow">
+            YOUR KNOWLEDGE, ORGANIZED
+          </span>
+
+          <h2>KNOWLEDGE GALLERY</h2>
+
+          <p>
+            A space for everything you discover, learn and remember.
+          </p>
+
+        </div>
+
+<!-- =====================================
+     SECOND SELF - NEW FEATURE HUB
+===================================== -->
+
+<section id="featureHub" hidden>
+
+  <!-- 1. MEMORY TIMELINE -->
+  <div class="feature-page" id="timelinePage">
+    <h1>Memory Timeline</h1>
+    <p>Travel through your memories across time.</p>
+
+    <div class="feature-toolbar">
+      <input type="date" id="timelineDate">
+      <button id="timelineFilter">Explore Date</button>
+      <button id="timelineRefresh">Refresh</button>
+    </div>
+
+    <div id="timelineStats"></div>
+    <div id="timelineList"></div>
+    <p id="timelineStatus"></p>
+  </div>
+
+  <!-- 2. SMART MEMORY CONNECTIONS -->
+  <div class="feature-page" id="connectionsPage">
+    <h1>Smart Memory Connections</h1>
+    <p>Discover hidden relationships between your ideas.</p>
+
+    <input
+      type="text"
+      id="connectionSearch"
+      placeholder="Find connections between topics..."
+    >
+
+    <button id="findConnections">Discover Connections</button>
+
+    <div id="connectionsGraph"></div>
+    <div id="connectionsList"></div>
+    <p id="connectionsStatus"></p>
+  </div>
+
+  <!-- 3. PERSONAL COLLECTIONS -->
+  <div class="feature-page" id="collectionsPage">
+    <h1>Personal Collections</h1>
+    <p>Build your own knowledge worlds.</p>
+
+    <form id="collectionForm">
+      <input
+        type="text"
+        id="collectionName"
+        placeholder="Collection name"
+        required
+      >
+
+      <textarea
+        id="collectionDescription"
+        placeholder="Describe your collection..."
+      ></textarea>
+
+      <button type="submit">Create Collection</button>
+    </form>
+
+    <div id="collectionsList"></div>
+    <div id="collectionMemories"></div>
+    <p id="collectionStatus"></p>
+  </div>
+
+  <!-- 4. AI MEMORY RECALL -->
+  <div class="feature-page" id="recallPage">
+    <h1>AI Memory Recall</h1>
+    <p>Ask your personal knowledge universe anything.</p>
+
+    <textarea
+      id="recallQuestion"
+      placeholder="What did I save about..."
+    ></textarea>
+
+    <button id="recallAsk">Recall Memory</button>
+
+    <div id="recallAnswer"></div>
+    <div id="recallSources"></div>
+    <p id="recallStatus"></p>
+  </div>
+
+  <!-- 5. KNOWLEDGE GROWTH DASHBOARD -->
+  <div class="feature-page" id="dashboardPage">
+    <h1>Knowledge Growth Dashboard</h1>
+    <p>Watch your knowledge universe grow.</p>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card">
+        <h3>Total Memories</h3>
+        <span id="dashMemoryCount">0</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>PDF Documents</h3>
+        <span id="dashPdfCount">0</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Voice Memories</h3>
+        <span id="dashVoiceCount">0</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Collections</h3>
+        <span id="dashCollectionCount">0</span>
+      </div>
+
+    </div>
+
+    <h2>Knowledge Activity</h2>
+    <div id="knowledgeGrowthChart"></div>
+
+    <h2>Recent Memories</h2>
+    <div id="dashboardRecent"></div>
+
+    <button id="refreshDashboard">Refresh Dashboard</button>
+    <p id="dashboardStatus"></p>
+  </div>
+
+  <!-- 6. AI PDF SUMMARIZER -->
+  <div class="feature-page" id="summarizerPage">
+    <h1>AI PDF Summarizer</h1>
+    <p>Turn lengthy documents into understandable knowledge.</p>
+
+    <input
+      type="file"
+      id="summaryPdfInput"
+      accept=".pdf,application/pdf"
+    >
+
+    <button id="summarizePdf">Summarize PDF</button>
+
+    <div id="pdfSummary">
+      <h2>Document Summary</h2>
+      <div id="pdfSummaryContent"></div>
+    </div>
+
+    <p id="summarizerStatus"></p>
+  </div>
+
+  <!-- 7. DAILY THOUGHT -->
+  <div class="feature-page" id="dailyThoughtPage">
+    <h1>Daily Thought</h1>
+    <p>A little space for the ideas that matter.</p>
+
+    <div id="todayDate"></div>
+
+    <form id="dailyThoughtForm">
+      <input
+        type="text"
+        id="thoughtTitle"
+        placeholder="Give your thought a title"
+      >
+
+      <textarea
+        id="thoughtContent"
+        placeholder="Write your thought for today..."
+        required
+      ></textarea>
+
+      <button type="submit">Save Today's Thought</button>
+    </form>
+
+    <h2>Past Thoughts</h2>
+    <div id="pastThoughts"></div>
+
+    <p id="thoughtStatus"></p>
+  </div>
+
+  <!-- 8. EXPORT AND BACKUP -->
+  <div class="feature-page" id="backupPage">
+    <h1>Export & Backup</h1>
+    <p>Keep your knowledge universe safe and portable.</p>
+
+    <div class="backup-card">
+      <h3>Export Memories</h3>
+      <p>Export your saved memory data.</p>
+      <button id="exportMemories">Export Memories</button>
+    </div>
+
+    <div class="backup-card">
+      <h3>Export Knowledge</h3>
+      <p>Download your knowledge in JSON format.</p>
+      <button id="exportKnowledge">Export JSON</button>
+    </div>
+
+    <div class="backup-card">
+      <h3>Create Backup</h3>
+      <p>Create a backup of your database and uploaded files.</p>
+      <button id="createBackup">Create Backup</button>
+    </div>
+
+    <div class="backup-card">
+      <h3>Restore Backup</h3>
+      <p>Restore from a previously created backup.</p>
+
+      <input
+        type="file"
+        id="restoreBackupInput"
+        accept=".zip"
+      >
+
+      <button id="restoreBackup">Restore Backup</button>
+    </div>
+
+    <p id="backupStatus"></p>
+  </div>
+
+</section>
+
+
+        <!-- KNOWLEDGE OVERVIEW -->
+        <div class="knowledge-overview">
+
+          <div>
+            <strong id="knowledgeCount">0</strong>
+            <span>ALL MEMORIES</span>
+          </div>
+
+          <div>
+            <strong id="knowledgePdfCount">0</strong>
+            <span>PDF FILES</span>
+          </div>
+
+          <div>
+            <strong id="knowledgeNoteCount">0</strong>
+            <span>NOTES</span>
+          </div>
+
+        </div>
+
+        <!-- GALLERY SEARCH -->
+        <div class="knowledge-search">
+
+          <input
+            type="text"
+            id="knowledgeSearch"
+            placeholder="Find something in your gallery..."
+          />
+
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="knowledge-filters">
+
+          <button
+            class="knowledge-filter active"
+            data-filter="all"
+            type="button"
+          >
+            All
+          </button>
+
+          <button
+            class="knowledge-filter"
+            data-filter="notes"
+            type="button"
+          >
+            Notes
+          </button>
+
+          <button
+            class="knowledge-filter"
+            data-filter="pdfs"
+            type="button"
+          >
+            PDFs
+          </button>
+
+        </div>
+
+        <!-- KNOWLEDGE COLLECTION -->
+        <div class="knowledge-section-heading">
+
+          <span>✧ YOUR KNOWLEDGE COLLECTION</span>
+
+          <button id="refreshKnowledge" type="button">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <div id="knowledgeGrid" class="knowledge-grid"></div>
+
+        <p id="knowledgeStatus" class="gallery-status">
+          Loading your knowledge...
+        </p>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- YOUR MEMORIES                     -->
+      <!-- ================================= -->
+
+      <form id="memoryBox" hidden>
+
+        <input
+          id="noteTitle"
+          type="text"
+          placeholder="Title"
+          required
+        />
+
+        <textarea
+          id="noteContent"
+          placeholder="Write your memory..."
+          rows="4"
+          required
+        ></textarea>
+
+        <button type="submit">
+          Save Memory
+        </button>
+
+        <p id="noteStatus"></p>
+
+        <ul id="noteList"></ul>
+
+      </form>
+
+
+      <!-- ================================= -->
+      <!-- ASK YOUR MIND                     -->
+      <!-- ================================= -->
+
+      <div id="askBox" hidden>
+
+        <h4>ASK YOUR SECOND SELF</h4>
+
+        <p>
+          Explore the knowledge you have saved in your universe.
+        </p>
+
+        <textarea
+          id="questionInput"
+          placeholder="Ask something from your saved notes..."
+          rows="4"
+        ></textarea>
+
+        <div class="voice-controls">
+
+          <button id="askBtn" type="button">
+            Ask Your Mind
+          </button>
+
+          <button id="micBtn" type="button">
+            🎙️ Speak
+          </button>
+
+        </div>
+
+        <p id="answerStatus"></p>
+
+        <div id="answerBox"></div>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- SEMANTIC SEARCH                   -->
+      <!-- ================================= -->
+
+      <div id="searchBox" hidden>
+
+        <h4>EXPLORE YOUR MEMORIES</h4>
+
+        <p>
+          Discover connections hidden inside your saved knowledge.
+        </p>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by meaning..."
+        />
+
+        <button id="searchBtn" type="button">
+          Search Universe
+        </button>
+
+        <p id="searchStatus"></p>
+
+        <div id="searchResults"></div>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- PDF UPLOAD                        -->
+      <!-- ================================= -->
+
+      <div id="uploadBox" hidden>
+
+        <h4>ADD KNOWLEDGE</h4>
+
+        <p>
+          Upload a PDF to add it to your universe.
+        </p>
+
+        <input
+          type="file"
+          id="pdfInput"
+          accept=".pdf,application/pdf"
+        />
+
+        <button id="uploadBtn" type="button">
+          Upload PDF
+        </button>
+
+        <p id="uploadStatus"></p>
+
+      </div>
+
+    </aside>
+
+  </section>
+
+  <!-- THREE.JS APPLICATION -->
+  <script type="module" src="./script.js"></script>
+
+</body>
+</html>
